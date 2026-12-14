@@ -40,7 +40,17 @@ import z from 'schemastery';        // Config 用 schemastery（平台对 Config
 import { z as zod } from 'zod';
 import { createUserMessage } from '@deepseek-ai/dsh-llm';
 import { defineDomain, domainTable } from '@deepseek-ai/dsh-storage-domain';
-import { CommandDefinitionId } from '@deepseek-ai/dsh-commands/brand';
+/**
+ * 命令定义标识（原来 import 自 `@deepseek-ai/dsh-commands/brand` 的 `CommandDefinitionId`）。
+ *
+ * ⚠️ **2026-12-14：DSH 0.3.0-rc.2 把 `dsh-commands` 的 `./brand` 子路径导出删了**
+ * （主入口仍然导出同名函数）⇒ 继续从 `/brand` import 会让**整个插件在加载时失败**
+ * （`list_plugins` 里 `fiberPhase: null`，公告全部不注入）。
+ *
+ * 它本来就是"原样返回字符串、不做任何校验" ⇒ 本地定义同名恒等函数，
+ * **0.2.x 和 0.3.x 都能用**。
+ */
+const CommandDefinitionId = (id) => id;
 
 export const name = 'bulletin-announce';
 
